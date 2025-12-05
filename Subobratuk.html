@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стоматологическая клиника "Улыбка"</title>
+    <style>
+        :root {
+            --primary: #2a9d8f;
+            --primary-dark: #21867a;
+            --secondary: #264653;
+            --light: #ffffff;
+            --dark: #333333;
+            --gray: #f5f5f5;
+            --error: #00fad9;
+            --success: #2a9d8f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--gray);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            position: relative;
+        }
+
+        nav {
+            background: var(--secondary);
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://polinka.top/uploads/posts/2023-06/1686092890_polinka-top-p-stomatologicheskie-kartinki-dlya-prezentat-48.jpg') center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        section {
+            margin: 4rem 0;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding-bottom: 1.5rem;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .doctor-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center top;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-name {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .doctor-specialty {
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .benefit-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .appointment-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(42, 157, 143, 0.3), 0 5px 15px rgba(0,0,0,0.1);
+            }
+            to {
+                box-shadow: 0 0 30px rgba(42, 157, 143, 0.6), 0 8px 20px rgba(0,0,0,0.15);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group input,
+        .form-group select {
+            animation: fieldGlow 3s infinite alternate;
+        }
+
+        @keyframes fieldGlow {
+            0% {
+                border-color: #ddd;
+            }
+            50% {
+                border-color: rgba(42, 157, 143, 0.5);
+            }
+            100% {
+                border-color: #ddd;
+            }
+        }
+
+        .form-group input:required:valid {
+            border-color: var(--success);
+        }
+
+        .form-group input:required:invalid {
+            border-color: var(--error);
+        }
+
+        .form-group input:required:focus:invalid {
+            border-color: var(--error);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        input:invalid:not(:focus):not(:placeholder-shown) + .error-message {
+            display: block;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input {
+            margin-top: 0.2rem;
+        }
+
+        .checkbox-group label {
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2a9d8f 0%, #21867a 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section {
+            padding: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+        .branding {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .branding span {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .footer-legal {
+            text-align: center;
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .doctor-img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doctor-name {
+                font-size: 1.2rem;
+            }
+            
+            .doctor-specialty {
+                font-size: 0.95rem;
+            }
+            
+            .appointment-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#doctors">Врачи</a></li>
+                <li><a href="#benefits">Преимущества</a></li>
+                <li><a href="#appointment">Запись</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Здоровая улыбка — наша забота</h1>
+                <p>Современные технологии и безболезненное лечение</p>
+                <a href="#appointment" class="btn">Записаться на прием</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="services">
+            <h2>Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://avatars.mds.yandex.net/i?id=ecd6111286840f23a42bc7ae85015b5619b9a242-12933567-images-thumbs&n=13')"></div>
+                    <div class="service-content">
+                        <h3>Лечение кариеса</h3>
+                        <p>Безболезненное лечение с анестезией</p>
+                        <div class="price">от 5 500 ₽</div>
+                        <a href="#appointment" class="btn">Записаться</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://avatars.mds.yandex.net/i?id=eb0477b04b55176c467e9a6a5cf4a8546a054784-5884061-images-thumbs&n=13')"></div>
+                    <div class="service-content">
+                        <h3>Чистка зубов</h3>
+                        <p>Профессиональная гигиена полости рта</p>
+                        <div class="price">от 6 900 ₽</div>
+                        <a href="#appointment" class="btn">Записаться</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://avatars.mds.yandex.net/i?id=a326b2d520958986013be9665443d8ba4a95e02a-10683820-images-thumbs&n=13')"></div>
+                    <div class="service-content">
+                        <h3>Имплантация и Протезирование</h3>
+                        <p>Установка зубных имплантов и протезов</p>
+                        <div class="price">от 36 500 ₽</div>
+                        <a href="#appointment" class="btn">Записаться</a>
+                    </div>                              
+                </div>
+            </div>          
+        </section>
+
+        <section id="doctors">
+            <h2>Наши врачи</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url(https://p2.zoon.ru/b/a/57d36a2db31a46971c8b4570_667951c28a6308.13693037.jpg)"></div>
+                    <div class="doctor-name">Смирнов Алексей Владимирович</div>
+                    <div class="doctor-specialty">Хирург-имплантолог</div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url(https://avatars.mds.yandex.net/i?id=6ea339fc4bd272eef80fe02dfa1f18528cd46ece-5492883-images-thumbs&n=13)"></div>
+                    <div class="doctor-name">Иванова Мария Сергеевна</div>
+                    <div class="doctor-specialty">Детский стоматолог</div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url(https://avatars.mds.yandex.net/i?id=93e10b9aadcc205484f684eeb2cf1244e1748c58-4554229-images-thumbs&n=13)"></div>
+                    <div class="doctor-name">Петров Дмитрий Александрович</div>
+                    <div class="doctor-specialty">Ортодонт</div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url(https://avatars.mds.yandex.net/i?id=30ef6c839175a5cd6a5bb3ab5aabc1211bee6270-5500206-images-thumbs&n=13)"></div>
+                    <div class="doctor-name">Кузнецова Елена Викторовна</div>
+                    <div class="doctor-specialty">Стоматолог-гигиенист</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits">
+            <h2>Почему выбирают нас?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>Безболезненное лечение</h3>
+                    <p>Используем современные методы анестезии для вашего комфорта</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Гарантия качества</h3>
+                    <p>10+ лет на все виды работ</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Семейный пакет</h3>
+                    <p>Скидка 22% для всех членов семьи</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Поддержка 24/7</h3>
+                    <p>Круглосуточная служба поддержки</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="appointment">
+            <h2>Запись на прием</h2>
+            <form id="appointment-form" class="appointment-form">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Ваше имя" required>
+                    <div class="error-message">Пожалуйста, введите ваше имя</div>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="Телефон" required
+                           pattern="[\+]\d{1}\s[\(]\d{3}[\)]\s\d{3}[\-]\d{2}[\-]\d{2}"
+                           title="Формат: +7 (999) 999-99-99">
+                    <div class="error-message">Введите телефон в формате +7 (999) 999-99-99</div>
+                </div>
+                <div class="form-group">
+                    <select id="service" required>
+                        <option value="">Выберите услугу</option>
+                        <option value="Лечение">Лечение кариеса</option>
+                        <option value="Чистка">Чистка зубов</option>
+                        <option value="Имплантация">Имплантация и Протезирование</option>
+                    </select>
+                    <div class="error-message">Пожалуйста, выберите услугу</div>
+                </div>
+                <div class="form-group">
+                    <select id="doctor">
+                        <option value="">Выберите врача (опционально)</option>
+                        <option value="Смирнов А.В.">Смирнов Алексей Владимирович</option>
+                        <option value="Иванова М.С.">Иванова Мария Сергеевна</option>
+                        <option value="Петров Д.А.">Петров Дмитрий Александрович</option>
+                        <option value="Кузнецова Е.В.">Кузнецова Елена Викторовна</option>
+                        <option value="Любой">Любой доступный специалист</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Записаться</button>
+            </form>
+        </section>
+    </main>
+
+    <footer id="contacts">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <div class="branding">
+                        <span>Улыбка</span>
+                    </div>
+                </div>
+    
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>Улица Дубки,4</p>
+                    <p>+7 (901) 352-82-15</p>
+                </div>
+    
+                <div class="footer-section">
+                    <h4>Режим работы</h4>
+                    <p>Пн-Пт: 9:00 - 21:00</p>
+                    <p>Сб-Вс: 10:00 - 18:00</p>
+                </div>
+            </div>
+    
+            <div class="footer-legal">
+                <p>&copy; 2025 "Улыбка". Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (this.checkValidity()) {
+                const doctor = document.getElementById('doctor').value;
+                const service = document.getElementById('service').value;
+                
+                let message = 'Запись успешно отправлена! Мы свяжемся с вами в ближайшее время.';
+                
+                if (doctor && doctor !== 'Любой') {
+                    message += ` Вы записались к врачу: ${doctor}`;
+                }
+                
+                alert(message);
+                
+                this.reset();
+            } else {
+                const invalidFields = this.querySelectorAll(':invalid');
+                invalidFields.forEach(field => {
+                    field.reportValidity();
+                });
+            }
+        })
